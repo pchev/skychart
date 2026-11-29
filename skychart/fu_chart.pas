@@ -556,14 +556,14 @@ begin
   MenuTelescopeToObsList.Caption := rsAddTelescope;
   MenuCursorToObsList.Caption := rsAddCursorPos;
   SearchName1.Caption := rsSearchByName;
-  nsearch1.Caption := infoname_url[1, 2];
-  nsearch2.Caption := infoname_url[2, 2];
-  nsearch3.Caption := infoname_url[3, 2];
-  nsearch4.Caption := infoname_url[4, 2];
+  nsearch1.Caption := infoname_url[1, 1];
+  nsearch2.Caption := infoname_url[2, 1];
+  nsearch3.Caption := infoname_url[3, 1];
+  nsearch4.Caption := infoname_url[4, 1];
   SearchMenu1.Caption := rsSearchByPosi;
-  search1.Caption := infocoord_url[1, 2];
-  search2.Caption := infocoord_url[2, 2];
-  search3.Caption := infocoord_url[3, 2];
+  search1.Caption := infocoord_url[1, 1];
+  search2.Caption := infocoord_url[2, 1];
+  search3.Caption := infocoord_url[3, 1];
   Telescope1.Caption := rsTelescope;
   TrackTelescope1.Caption := rsTrackTelesco;
   SlewCursor.Caption := rsSlewToCursor;
@@ -1402,7 +1402,7 @@ end;
 procedure Tf_chart.search1Click(Sender: TObject);
 var
   ra, de, a, h, l, b, le, be: double;
-  i: integer;
+  i,j: integer;
   sra, sde, dra,dde, url: string;
 begin
   i := TMenuItem(Sender).tag;
@@ -1418,7 +1418,11 @@ begin
     dde := trim(FormatFloat(f6,rad2deg * de));
     if (Copy(sde, 1, 1) <> '-') then
       sde := '%2b' + sde;
-    url := infocoord_url[i, 1];
+    if i<=infocoord_usemirror then
+      j:=SesameUrlNum+2
+    else
+      j:=2;
+    url := infocoord_url[i, j];
     url := StringReplace(url, '$RA', sra, []);
     url := StringReplace(url, '$DE', sde, []);
     url := StringReplace(url, '$DRA', dra, []);
@@ -1429,7 +1433,7 @@ end;
 
 procedure Tf_chart.nsearch1Click(Sender: TObject);
 var
-  i: integer;
+  i,j: integer;
   url, n: string;
 begin
   i := TMenuItem(Sender).tag;
@@ -1443,7 +1447,11 @@ begin
     if copy(n,1,6)='UCAC4-' then
       n[6]:=' ';
     n := EncodeURLElement(n);
-    url := infoname_url[i, 1];
+    if i<=infoname_usemirror then
+      j:=SesameUrlNum+2
+    else
+      j:=2;
+    url := infoname_url[i, j];
     url := StringReplace(url, '$ID', n, []);
     ExecuteFile(url);
   end;
@@ -4740,13 +4748,13 @@ begin
       txt := txt + rsSearchByName + ':' + blank;
       for i := 1 to infoname_maxurl do
       begin
-        txt := txt + '<a href="' + IntToStr(i) + '">' + infoname_url[i, 2] + '</a>,' + blank;
+        txt := txt + '<a href="' + IntToStr(i) + '">' + infoname_url[i, 1] + '</a>,' + blank;
       end;
       txt := txt + html_br;
       txt := txt + rsSearchByPosi + ':' + blank;
       for i := 1 to infocoord_maxurl do
       begin
-        txt := txt + '<a href="' + IntToStr(i + infoname_maxurl) + '">' + infocoord_url[i, 2] +
+        txt := txt + '<a href="' + IntToStr(i + infoname_maxurl) + '">' + infocoord_url[i, 1] +
           '</a>,' + blank;
       end;
       txt := txt + html_br;

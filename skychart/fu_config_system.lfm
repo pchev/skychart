@@ -724,6 +724,29 @@ object f_config_system: Tf_config_system
             ParentFont = False
           end
         end
+        object GroupBox4: TGroupBox
+          Left = 0
+          Height = 68
+          Top = 418
+          Width = 503
+          Align = alTop
+          Caption = 'Simbad, Vizier mirror'
+          ClientHeight = 41
+          ClientWidth = 499
+          TabOrder = 6
+          object ServerList: TComboBox
+            Left = 16
+            Height = 28
+            Top = 6
+            Width = 202
+            Constraints.MaxHeight = 28
+            ItemHeight = 24
+            ParentFont = False
+            Style = csDropDownList
+            TabOrder = 0
+            OnChange = ServerListChange
+          end
+        end
       end
       object Page4: TTabSheet
         Caption = 'Page4'

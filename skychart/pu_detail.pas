@@ -153,7 +153,7 @@ procedure Tf_detail.IpHtmlPanel1HotClick(Sender: TObject);
 var
   NodeA: TIpHtmlNodeA;
   src: string;
-  i: integer;
+  i,j: integer;
   url, sra, sde, dra, dde, n: string;
 begin
   if IpHtmlPanel1.HotNode is TIpHtmlNodeA then
@@ -189,7 +189,11 @@ begin
         sde := trim(DEToStr3(rad2deg * de));
         if (Copy(sde, 1, 1) <> '-') then
           sde := '%2b' + sde;
-        url := infocoord_url[i, 1];
+        if i<=infocoord_usemirror then
+          j:=SesameUrlNum+2
+        else
+          j:=2;
+        url := infocoord_url[i, j];
         url := StringReplace(url, '$RA', sra, []);
         url := StringReplace(url, '$DE', sde, []);
         url := StringReplace(url, '$DRA', dra, []);
@@ -205,7 +209,11 @@ begin
         if copy(n,1,6)='UCAC4-' then
           n[6]:=' ';
         n := EncodeURLElement(n);
-        url := infoname_url[i, 1];
+        if i<=infoname_usemirror then
+          j:=SesameUrlNum+2
+        else
+          j:=2;
+        url := infoname_url[i, j];
         url := StringReplace(url, '$ID', n, []);
       end;
     end

@@ -1522,8 +1522,6 @@ begin
       OpenGrappavar(slash(PrivateCatalogDir)+'grappavar');
     f_search.cfgshr := catalog.cfgshr;
     f_search.showpluto := def_cfgsc.ShowPluto;
-    f_search.SesameUrlNum := cfgm.SesameUrlNum;
-    f_search.SesameCatNum := cfgm.SesameCatNum;
     f_search.onFindInfo := FindInfo;
     f_search.Init;
     if VerboseMsg then
@@ -3023,6 +3021,8 @@ begin
     SampClientCoordpointAtsky := TStringList.Create;
     SampClientImageLoadFits := TStringList.Create;
     SampClientTableLoadVotable := TStringList.Create;
+    SesameUrlNum := 0;
+    SesameCatNum := 3;
     step := 'Toolbar';
     if VerboseMsg then
       WriteTrace(step);
@@ -6511,8 +6511,6 @@ begin
   NightVision := False;
   cfgm.MaxChildID := 0;
   cfgm.prtname := '';
-  cfgm.SesameUrlNum := 0;
-  cfgm.SesameCatNum := 3;
   cfgm.btnsize := 28;
   cfgm.btncaption := False;
   cfgm.configpage := 0;
@@ -8060,8 +8058,8 @@ begin
         cfgm.btncaption := ReadBool(section, 'BtnCaption', cfgm.btncaption);
         NightVision := ReadBool(section, 'NightVision', NightVision);
         cfgm.ClockColor := ReadInteger(section, 'ClockColor', cfgm.ClockColor);
-        cfgm.SesameUrlNum := ReadInteger(section, 'SesameUrlNum', cfgm.SesameUrlNum);
-        cfgm.SesameCatNum := ReadInteger(section, 'SesameCatNum', cfgm.SesameCatNum);
+        SesameUrlNum := ReadInteger(section, 'SesameUrlNum', SesameUrlNum);
+        SesameCatNum := ReadInteger(section, 'SesameCatNum', SesameCatNum);
         cfgm.prtname := ReadString(section, 'prtname', cfgm.prtname);
         cfgm.Paper := ReadInteger(section, 'Paper', cfgm.Paper);
         cfgm.PrinterResolution :=
@@ -9436,8 +9434,8 @@ begin
           WriteInteger(section, 'ClockColor', f_clock.Font.Color);
         if f_planetinfo <> nil then
           WriteBool(section, 'CenterAtNoon', f_planetinfo.CenterAtNoon);
-        WriteInteger(section, 'SesameUrlNum', f_search.SesameUrlNum);
-        WriteInteger(section, 'SesameCatNum', f_search.SesameCatNum);
+        WriteInteger(section, 'SesameUrlNum', SesameUrlNum);
+        WriteInteger(section, 'SesameCatNum', SesameCatNum);
         WriteString(section, 'prtname', cfgm.prtname);
         WriteInteger(section, 'Paper', cfgm.Paper);
         WriteInteger(section, 'PrinterResolution', cfgm.PrinterResolution);
@@ -10656,7 +10654,7 @@ begin
       if (not ok) then begin
         // online search
         f_search.Num:=Num;
-        f_search.SesameCatNum:=3;
+        SesameCatNum:=3;
         ok:=f_search.SearchOnline;
         if ok then begin
           num:=f_search.sesame_name;

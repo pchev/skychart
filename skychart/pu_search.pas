@@ -204,7 +204,6 @@ type
     SearchKind : integer;
     cfgshr: Tconf_shared;
     showpluto: boolean;
-    SesameUrlNum, SesameCatNum: integer;
     procedure SetLang;
     function SearchNebNameExact(Num:string; var ar1,de1: double): boolean;
     function SearchNebNameGeneric(Num:string; var ar1,de1: double): boolean;

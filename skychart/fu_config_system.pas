@@ -35,7 +35,9 @@ type
   { Tf_config_system }
 
   Tf_config_system = class(TFrame)
+    GroupBox4: TGroupBox;
     Panel3: TPanel;
+    ServerList: TComboBox;
     TelLimitDecMax: TFloatSpinEdit;
     TelLimitDecMin: TFloatSpinEdit;
     TelLimitHaW: TFloatSpinEdit;
@@ -127,6 +129,7 @@ type
     procedure LanguageListItemClick(Sender: TObject; Index: integer);
     procedure PageControl1Changing(Sender: TObject; var AllowChange: boolean);
     procedure ServerCoordSysClick(Sender: TObject);
+    procedure ServerListChange(Sender: TObject);
     procedure TelLimitDecMaxActiveChange(Sender: TObject);
     procedure TelLimitDecMaxChange(Sender: TObject);
     procedure TelLimitDecMinActiveChange(Sender: TObject);
@@ -163,6 +166,7 @@ type
     FSaveAndRestart: TNotifyEvent;
     FApplyConfig: TNotifyEvent;
     LockChange, LockMsg: boolean;
+    procedure SetServerList;
     procedure ShowSYS;
     procedure ShowServer;
     procedure ShowTelescope;
@@ -349,11 +353,23 @@ begin
   end;
 end;
 
+procedure Tf_config_system.SetServerList;
+var
+  i : integer;
+begin
+  ServerList.Items.Clear;
+  for i:=1 to sesame_maxurl do
+    if sesame_url[i,2]<>'' then
+      ServerList.Items.Add(sesame_url[i,2]);
+  ServerList.ItemIndex:=SesameUrlNum;
+end;
+
 procedure Tf_config_system.ShowSYS;
 begin
   dbnamesqlite.Text := SysToUTF8(cmain.db);
   persdir.Text := SysToUTF8(cmain.persdir);
   UseScaling.Checked := cmain.ScreenScaling;
+  SetServerList;
 {$if defined(linux) or defined(freebsd)}
   LinuxDesktopBox.ItemIndex := min(1, LinuxDesktop);
   LinuxCmd.Text := OpenFileCMD;
@@ -470,6 +486,13 @@ begin
   if LockChange then
     exit;
   OpenFileCMD := LinuxCmd.Text;
+end;
+
+procedure Tf_config_system.ServerListChange(Sender: TObject);
+begin
+  if LockChange then
+    exit;
+  SesameUrlNum := ServerList.ItemIndex;
 end;
 
 procedure Tf_config_system.Label18Click(Sender: TObject);
