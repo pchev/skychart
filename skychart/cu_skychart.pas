@@ -75,7 +75,7 @@ type
     procedure InitLabels;
     procedure SetLabel(id: integer; xx, yy: single; radius, fontnum, labelnum: integer;
       txt: string; align: TLabelAlign = laLeft; orient: single = 0; priority: integer = 5;
-      opt: boolean = True; lsize: single = -1);
+      opt: boolean = True; lsize: single = -1; forcecolor: Tcolor = -1);
     procedure EditLabelPos(lnum, x, y, w, h: integer; moderadec: boolean);
     procedure EditLabelTxt(lnum, x, y, w, h: integer; mode: boolean);
     procedure DefaultLabel(lnum: integer);
@@ -106,8 +106,7 @@ type
     property planet: Tplanet read Fplanet write Fplanet;
     property cdb: Tcdcdb read Fcdb write Fcdb;
     property Fits: TFits read FFits write FFits;
-    property ObjectListLabels: TStringList read FObjectListLabels
-      write FObjectListLabels;
+    property ObjectListLabels: TStringList read FObjectListLabels write FObjectListLabels;
     property UpdObsList: boolean read FUpdObsList write FUpdObsList;
     function Refresh(newtime: boolean): boolean;
     function InitCatalog(fov:double): boolean;
@@ -1460,7 +1459,7 @@ end;
 
 procedure Tskychart.DrawObsListLabel;
 var
-  i, lid: integer;
+  i,j, lid: integer;
   x1, y1, lra, lde: double;
   xx, yy: single;
   buf, lbuf, lis, ltxt: string;
@@ -1488,7 +1487,7 @@ begin
               buf := FObjectListLabels[i];
               lis := buf + FormatFloat(f6, ra) + FormatFloat(f6, Dec);
               lid := rshash(lis, $7FFFFFFF);
-              SetLabel(lid, xx, yy, 0, 2, 9, ltxt, laLeft, labrotation(lra, lde, 1, cfgsc), 0, False);
+              SetLabel(lid, xx, yy, 0, 2, 9, ltxt, laLeft, labrotation(lra, lde, 1, cfgsc), 0, False,-1,labelcolor);
               lbuf := lbuf + buf + ';';
             end;
           end;
@@ -1503,15 +1502,13 @@ begin
     end
     else
     begin
-      lbuf := ';';
-      for i := 0 to FObjectListLabels.Count - 1 do
-        lbuf := lbuf + FObjectListLabels[i] + ';';
-      for i := 1 to numlabels do
-        if pos(';' + labels[i].txt + ';', lbuf) > 0 then
-        begin
+      for i := 1 to numlabels do begin
+        if FObjectListLabels.Find(labels[i].txt,j) then begin
           labels[i].priority := 0;
           labels[i].labelnum := 9;
+          labels[i].forcecolor:=TObsLabel(FObjectListLabels.Objects[j]).labelcolor;
         end;
+      end;
     end;
   end;
 end;
@@ -7646,7 +7643,7 @@ end;
 
 procedure Tskychart.SetLabel(id: integer; xx, yy: single; radius, fontnum, labelnum: integer;
   txt: string; align: TLabelAlign = laLeft; orient: single = 0; priority: integer = 5;
-  opt: boolean = True; lsize: single = -1);
+  opt: boolean = True; lsize: single = -1; forcecolor: Tcolor = -1);
 begin
 { Label priority is used during placement optimization.
   0 : Constellation
@@ -7676,6 +7673,7 @@ begin
       labels[numlabels].txt := trim(wordspace(txt));
       labels[numlabels].px := -1000;
       labels[numlabels].py := -1000;
+      labels[numlabels].forcecolor := forcecolor;
     except
       Dec(numlabels);
     end;
@@ -8280,7 +8278,7 @@ begin
       else
         lsize := 1;
       Fplot.PlotLabel(i, labelnum, fontnum, x, y, r, orient, al, av, cfgsc.WhiteBg,
-        (not cfgsc.Editlabels), txt, labels[i].px, labels[i].py, lsize);
+        (not cfgsc.Editlabels), txt, labels[i].px, labels[i].py, lsize, labels[i].forcecolor);
       if cfgsc.MovedLabelLine and (i > constlabelindex) and
         (sqrt((x - x0) * (x - x0) + (y - y0) * (y - y0)) > 30) then
       begin

@@ -1,309 +1,131 @@
 object f_obslist: Tf_obslist
   Left = 189
-  Height = 498
+  Height = 561
   Top = 34
-  Width = 800
-  ActiveControl = Edit1
+  Width = 968
   Caption = 'f_obslist'
-  ClientHeight = 498
-  ClientWidth = 800
+  ClientHeight = 561
+  ClientWidth = 968
+  LCLVersion = '4.8.0.0'
   OnCreate = FormCreate
   OnDestroy = FormDestroy
   OnShow = FormShow
   object PanelBot: TPanel
     Left = 0
-    Height = 66
-    Top = 432
-    Width = 800
+    Height = 34
+    Top = 527
+    Width = 968
     Align = alBottom
-    ClientHeight = 66
-    ClientWidth = 800
+    ClientHeight = 34
+    ClientWidth = 968
     ParentFont = False
-    TabOrder = 2
-    object FileNameEdit1: TFileNameEdit
-      Left = 0
-      Height = 28
-      Top = 3
-      Width = 192
-      Filter = 'text file|*.txt|all|*.*'
-      FilterIndex = 0
-      HideDirectories = False
-      ButtonWidth = 23
-      Constraints.MaxHeight = 28
-      NumGlyphs = 1
-      MaxLength = 0
-      ParentFont = False
-      TabOrder = 0
-      OnChange = ButtonLoadClick
-    end
-    object ButtonSave: TButton
-      Left = 296
-      Height = 25
-      Top = 3
-      Width = 75
-      Caption = 'Save'
-      OnClick = ButtonSaveClick
-      ParentFont = False
-      TabOrder = 1
-    end
-    object ButtonClear: TButton
-      Left = 376
-      Height = 25
-      Top = 3
-      Width = 75
-      Caption = 'Clear'
-      OnClick = ButtonClearClick
-      ParentFont = False
-      TabOrder = 2
-    end
-    object UpdAllCoord: TButton
-      Left = 274
-      Height = 25
-      Top = 35
-      Width = 187
-      Caption = 'UpdAllCoord'
-      OnClick = UpdAllCoordClick
-      ParentFont = False
-      TabOrder = 3
-    end
+    TabOrder = 1
     object Button1: TButton
+      AnchorSideTop.Control = PanelBot
+      AnchorSideTop.Side = asrCenter
       Left = 0
       Height = 25
-      Top = 35
+      Top = 5
       Width = 75
       Caption = 'Help'
+      ParentFont = False
+      TabOrder = 0
       OnClick = Button1Click
-      ParentFont = False
-      TabOrder = 4
     end
-    object ButtonLoad: TButton
-      Left = 216
-      Height = 25
-      Top = 3
-      Width = 75
-      Caption = 'Load'
-      OnClick = ButtonLoadClick
-      ParentFont = False
-      TabOrder = 5
+    object Label5: TLabel
+      AnchorSideLeft.Control = Buttoncolor
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = Buttoncolor
+      AnchorSideTop.Side = asrCenter
+      Left = 406
+      Height = 18
+      Top = 8
+      Width = 68
+      BorderSpacing.Left = 8
+      Caption = 'Label color'
     end
-    object AllLabels: TCheckBox
-      Left = 480
+    object Buttoncolor: TShape
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Side = asrCenter
+      Left = 375
       Height = 22
-      Top = 3
-      Width = 243
-      Caption = 'Add label for every object in the list'
-      OnChange = AllLabelsChange
-      ParentFont = False
-      TabOrder = 6
+      Top = 6
+      Width = 23
+      BorderSpacing.Left = 24
+      OnClick = ButtoncolorClick
     end
-    object BtnImportMosaic: TButton
-      Left = 467
-      Height = 25
-      Top = 35
-      Width = 206
-      Caption = 'Import mosaic file'
-      OnClick = BtnImportMosaicClick
-      TabOrder = 7
-    end
-    object BtnLoadCSV: TButton
-      Left = 679
-      Height = 25
-      Top = 35
-      Width = 115
-      Caption = 'Load CSV'
-      OnClick = BtnLoadCSVClick
-      TabOrder = 8
-    end
-    object UpdAllConst: TButton
-      Left = 81
-      Height = 25
-      Top = 35
-      Width = 187
-      Caption = 'UpdAllConst'
-      OnClick = UpdAllConstClick
-      ParentFont = False
-      TabOrder = 9
-    end
-  end
-  object StringGrid1: TStringGrid
-    Left = 0
-    Height = 338
-    Top = 94
-    Width = 800
-    Align = alClient
-    AutoFillColumns = True
-    ColCount = 8
-    ColumnClickSorts = True
-    Columns = <    
-      item
-        MinSize = 100
-        MaxSize = 300
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 205
-      end    
-      item
-        MinSize = 96
-        MaxSize = 100
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 96
-      end    
-      item
-        MinSize = 90
-        MaxSize = 100
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 96
-      end    
-      item
-        MinSize = 80
-        MaxSize = 80
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 80
-      end    
-      item
-        MinSize = 80
-        MaxSize = 80
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 80
-      end    
-      item
-        MinSize = 100
-        MaxSize = 500
-        Title.Caption = 'Title'
-        Width = 204
-      end    
-      item
-        MinSize = 3
-        MaxSize = 100
-        SizePriority = 0
-        Title.Caption = 'Title'
-        Width = 3
-      end>
-    DefaultColWidth = 32
-    MouseWheelOption = mwGrid
-    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowMoving, goEditing, goRowSelect, goSmoothScroll, goFixedRowNumbering, goFixedColSizing]
-    ParentFont = False
-    PopupMenu = PopupMenu1
-    TabOrder = 1
-    OnColRowExchanged = StringGrid1ColRowMoved
-    OnColRowMoved = StringGrid1ColRowMoved
-    OnCompareCells = StringGrid1CompareCells
-    OnMouseDown = StringGrid1MouseDown
-    OnMouseUp = StringGrid1MouseUp
-    OnValidateEntry = StringGrid1ValidateEntry
-    ColWidths = (
-      32
-      205
-      96
-      96
-      80
-      80
-      204
-      3
-    )
   end
   object PanelTop: TPanel
     Left = 0
-    Height = 94
+    Height = 80
     Top = 0
-    Width = 800
+    Width = 968
     Align = alTop
-    ClientHeight = 94
-    ClientWidth = 800
+    ClientHeight = 80
+    ClientWidth = 968
     ParentFont = False
     TabOrder = 0
-    object Edit1: TEdit
-      Left = 8
-      Height = 28
-      Top = 8
-      Width = 176
-      Constraints.MaxHeight = 28
-      ParentFont = False
-      TabOrder = 0
-    end
-    object Button5: TButton
-      Left = 8
-      Height = 25
-      Top = 40
-      Width = 40
-      Caption = '<'
-      OnClick = Button5Click
-      ParentFont = False
-      TabOrder = 2
-    end
-    object Button6: TButton
-      Left = 56
-      Height = 25
-      Top = 40
-      Width = 40
-      Caption = '>'
-      OnClick = Button6Click
-      ParentFont = False
-      TabOrder = 3
-    end
     object ToggleBox1: TToggleBox
-      Left = 192
+      Left = 8
       Height = 26
       Top = 3
       Width = 90
       Caption = 'ToggleBox1'
       Checked = True
-      OnClick = ToggleBox1Click
       ParentFont = False
       State = cbChecked
-      TabOrder = 1
+      TabOrder = 0
+      OnClick = ToggleBox1Click
     end
     object ToggleBox2: TToggleBox
-      Left = 192
+      Left = 8
       Height = 26
       Top = 30
       Width = 90
       Caption = 'ToggleBox2'
-      OnClick = ToggleBox2Click
       ParentFont = False
-      TabOrder = 4
+      TabOrder = 1
+      OnClick = ToggleBox2Click
     end
     object PageControl1: TPageControl
-      Left = 278
-      Height = 92
+      AnchorSideLeft.Control = ToggleBox1
+      AnchorSideLeft.Side = asrBottom
+      Left = 118
+      Height = 75
       Top = 1
       Width = 521
       ActivePage = TabSheet2
-      Align = alRight
       Anchors = [akTop, akLeft, akBottom]
+      BorderSpacing.Left = 20
       ParentFont = False
       ShowTabs = False
       TabIndex = 1
-      TabOrder = 5
+      TabOrder = 2
       OnChange = PageControl1Change
       object TabSheet1: TTabSheet
         Caption = 'Airmass'
-        ClientHeight = 88
-        ClientWidth = 517
+        ClientHeight = 75
+        ClientWidth = 521
         ParentFont = False
         object LimitAirmassNow: TCheckBox
           Left = 16
           Height = 22
           Top = 46
-          Width = 263
+          Width = 259
           Caption = 'Only objects within airmass limits now'
-          OnChange = LimitAirmassNowChange
           ParentFont = False
           TabOrder = 2
+          OnChange = LimitAirmassNowChange
         end
         object LimitAirmassTonight: TCheckBox
           Left = 16
           Height = 22
           Top = 22
-          Width = 280
+          Width = 276
           Caption = 'Only objects within airmass limits tonight'
-          OnChange = LimitAirmassTonightChange
           ParentFont = False
           TabOrder = 1
+          OnChange = LimitAirmassTonightChange
         end
         object Label2: TLabel
           Left = 216
@@ -331,10 +153,10 @@ object f_obslist: Tf_obslist
             '5'
             'horizon'
           )
-          OnChange = AirmassComboChange
           ParentFont = False
           TabOrder = 0
           Text = '1.5'
+          OnChange = AirmassComboChange
         end
         object Label1: TLabel
           Left = 16
@@ -348,18 +170,18 @@ object f_obslist: Tf_obslist
       end
       object TabSheet2: TTabSheet
         Caption = 'Transit'
-        ClientHeight = 88
-        ClientWidth = 517
+        ClientHeight = 75
+        ClientWidth = 521
         ParentFont = False
         object LimitHourangleTonight: TCheckBox
           Left = 143
           Height = 22
           Top = 22
-          Width = 299
+          Width = 295
           Caption = 'Only objects within hour angle limits tonight'
-          OnChange = LimitHourangleTonightChange
           ParentFont = False
           TabOrder = 2
+          OnChange = LimitHourangleTonightChange
         end
         object Label3: TLabel
           Left = 143
@@ -384,10 +206,10 @@ object f_obslist: Tf_obslist
             '3.0'
             '4.0'
           )
-          OnChange = HourAngleComboChange
           ParentFont = False
           TabOrder = 1
           Text = '2.0'
+          OnChange = HourAngleComboChange
         end
         object Label4: TLabel
           Left = 320
@@ -402,102 +224,122 @@ object f_obslist: Tf_obslist
           Left = 143
           Height = 22
           Top = 46
-          Width = 281
+          Width = 277
           Caption = 'Only objects within hour angle limits now'
-          OnChange = LimitHourangleNowChange
           ParentFont = False
           TabOrder = 3
+          OnChange = LimitHourangleNowChange
         end
         object Panel1: TPanel
           Left = 0
-          Height = 88
+          Height = 75
           Top = 0
-          Width = 141
+          Width = 125
           Align = alLeft
           BevelOuter = bvLowered
-          ClientHeight = 88
-          ClientWidth = 141
+          ClientHeight = 75
+          ClientWidth = 125
           ParentFont = False
           TabOrder = 0
           object RadioButton1: TRadioButton
             Left = 2
             Height = 22
-            Top = 2
-            Width = 112
+            Top = 0
+            Width = 108
             Caption = 'RadioButton1'
             Checked = True
-            OnClick = RadioGroup1Click
             ParentFont = False
             TabOrder = 0
             TabStop = True
+            OnClick = RadioGroup1Click
           end
           object RadioButton2: TRadioButton
             Left = 2
             Height = 22
             Top = 26
-            Width = 112
+            Width = 108
             Caption = 'RadioButton2'
-            OnClick = RadioGroup1Click
             ParentFont = False
             TabOrder = 1
+            OnClick = RadioGroup1Click
           end
           object RadioButton3: TRadioButton
             Left = 2
             Height = 22
             Top = 50
-            Width = 112
+            Width = 108
             Caption = 'RadioButton3'
-            OnClick = RadioGroup1Click
             ParentFont = False
             TabOrder = 2
+            OnClick = RadioGroup1Click
           end
         end
       end
     end
-    object BtnTour: TButton
-      Left = 104
-      Height = 25
-      Top = 40
-      Width = 80
-      Caption = 'Tour'
-      OnClick = BtnTourClick
+    object Panel2: TPanel
+      AnchorSideLeft.Control = PageControl1
+      AnchorSideLeft.Side = asrBottom
+      Left = 643
+      Height = 42
+      Top = 30
+      Width = 184
+      BorderSpacing.Left = 4
+      BevelOuter = bvNone
+      ClientHeight = 42
+      ClientWidth = 184
+      TabOrder = 3
+      object btnAddList: TSpeedButton
+        Left = 0
+        Height = 22
+        Top = 20
+        Width = 23
+        Caption = '+'
+        OnClick = btnAddListClick
+      end
+      object btnDelList: TSpeedButton
+        Left = 50
+        Height = 22
+        Top = 20
+        Width = 23
+        Caption = '-'
+        OnClick = btnDelListClick
+      end
+      object Label6: TLabel
+        Left = 0
+        Height = 18
+        Top = 0
+        Width = 77
+        Caption = 'Manage lists'
+      end
+    end
+    object AllLabels: TCheckBox
+      AnchorSideLeft.Control = PageControl1
+      AnchorSideLeft.Side = asrBottom
+      Left = 643
+      Height = 22
+      Top = 3
+      Width = 239
+      BorderSpacing.Left = 4
+      Caption = 'Add label for every object in the list'
       ParentFont = False
-      TabOrder = 6
+      TabOrder = 4
+      OnChange = AllLabelsChange
     end
   end
-  object PopupMenu1: TPopupMenu
-    OnPopup = PopupMenu1Popup
-    Left = 264
-    Top = 232
-    object MenuTitle: TMenuItem
-      Enabled = False
-    end
-    object MenuView: TMenuItem
-      Caption = 'View on chart'
-      OnClick = MenuViewClick
-    end
-    object MenuUpdcoord: TMenuItem
-      Caption = 'Update coordinates'
-      OnClick = MenuUpdcoordClick
-    end
-    object MenuDelete: TMenuItem
-      Caption = 'Delete'
-      OnClick = MenuDeleteClick
-    end
+  object PageControl2: TPageControl
+    Left = 0
+    Height = 447
+    Top = 80
+    Width = 968
+    Align = alClient
+    TabOrder = 2
+    OnChange = PageControl2Change
   end
   object RefreshTimer: TTimer
     Enabled = False
     Interval = 60000
     OnTimer = RefreshTimerTimer
-    Left = 360
-    Top = 235
-  end
-  object OpenDialog1: TOpenDialog
-    DefaultExt = '.cdcc'
-    FileName = 'mosaic'
-    Filter = 'Circle file|*.cdcc|All|*'
-    Options = [ofFileMustExist, ofEnableSizing, ofViewDetail]
-    Left = 260
-    Top = 296
+    Left = 388
+    Top = 263
   end
 end

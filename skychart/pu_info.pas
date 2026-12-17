@@ -193,7 +193,7 @@ var objn: string;
     i: integer;
 begin
   if MessageDlg('Clear previous entries ',mtConfirmation,mbYesNo,0)=mrYes then
-    f_obslist.ButtonClearClick(Sender);
+    f_obslist.ClearCurrent;
   for i:=1 to StringGrid2.RowCount-1 do begin
     ra:=deg2rad*15*Str3ToAR(StringGrid2.Cells[1,i]);
     de:=deg2rad*Str3ToDE(StringGrid2.Cells[2,i]);

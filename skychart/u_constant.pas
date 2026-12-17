@@ -927,6 +927,7 @@ type
     labelnum, fontnum, priority: byte;
     optimizable, optimized: boolean;
     align: TLabelAlign;
+    forcecolor: Tcolor;
     txt: string;  //txt:shortstring
   end;
 
@@ -1305,6 +1306,15 @@ type
   TObsLabel = class(TObject)
     altlabel: string;
     ra, Dec: double;
+    labelcolor: TColor;
+  end;
+
+  TObslist = class(TObject)
+    fn: string;
+    labelcolor:Tcolor;
+    constructor Create;
+    destructor Destroy; override;
+    procedure Assign(Source: TObslist);
   end;
 
   Tconf_main = class(TObject)    // main form setting
@@ -1343,7 +1353,7 @@ type
     SampConfirmCoord, SampConfirmImage, SampConfirmTable: boolean;
     SampSubscribeCoord, SampSubscribeImage, SampSubscribeTable: boolean;
     ObsListLimitType, ObsListMeridianSide: integer;
-    InitObsList, ObslistAirmass, ObslistHourAngle: string;
+    ObslistAirmass, ObslistHourAngle: string;
     ObslistAirmassLimit1, ObslistAirmassLimit2, ObslistHourAngleLimit1,
     ObslistHourAngleLimit2: boolean;
     tlelst: string;
@@ -2983,6 +2993,22 @@ begin
   inherited Destroy;
 end;
 
+constructor TObsList.Create;
+begin
+  inherited Create;
+end;
+
+destructor TObsList.Destroy;
+begin
+  inherited Destroy;
+end;
+
+Procedure TObsList.Assign(Source: Tobslist);
+begin
+  fn:=Source.fn;
+  labelcolor:=Source.labelcolor;
+end;
+
 constructor Tconf_main.Create;
 begin
   inherited Create;
@@ -2994,6 +3020,7 @@ begin
 end;
 
 destructor Tconf_main.Destroy;
+var i: integer;
 begin
   try
     FreeAndNil(CometUrlList);
@@ -3009,7 +3036,6 @@ procedure Tconf_main.Assign(Source: Tconf_main);
 var
   i: integer;
 begin
-  InitObsList := Source.InitObsList;
   ObsListLimitType := Source.ObsListLimitType;
   ObsListMeridianSide := Source.ObsListMeridianSide;
   ObslistAirmass := Source.ObslistAirmass;

@@ -5871,8 +5871,7 @@ function Tf_chart.cmd_ObslistLoad(fn: string): string;
 begin
   if (fn <> '') and (FileExists(fn)) then
   begin
-    f_obslist.FileNameEdit1.FileName := SysToUTF8(fn);
-    f_obslist.LoadObsList;
+    f_obslist.LoadObsList(fn);
     Result := msgOK;
   end
   else
@@ -5885,7 +5884,7 @@ begin
   if f_obslist.ObjLabels.Count > 0 then
   begin
     if f_obslist.FirstObj then
-      Result := msgOK + blank + f_obslist.StringGrid1.Cells[1, f_obslist.StringGrid1.Row];
+      Result := msgOK + blank + f_obslist.GetCurrentObj;
   end;
 end;
 
@@ -5895,7 +5894,7 @@ begin
   if f_obslist.ObjLabels.Count > 0 then
   begin
     if f_obslist.LastObj then
-      Result := msgOK + blank + f_obslist.StringGrid1.Cells[1, f_obslist.StringGrid1.Row];
+      Result := msgOK + blank + f_obslist.GetCurrentObj;
   end;
 end;
 
@@ -5905,7 +5904,7 @@ begin
   if f_obslist.ObjLabels.Count > 0 then
   begin
     if f_obslist.NextObj then
-      Result := msgOK + blank + f_obslist.StringGrid1.Cells[1, f_obslist.StringGrid1.Row];
+      Result := msgOK + blank + f_obslist.GetCurrentObj;
   end;
 end;
 
@@ -5915,7 +5914,7 @@ begin
   if f_obslist.ObjLabels.Count > 0 then
   begin
     if f_obslist.PrevObj then
-      Result := msgOK + blank + f_obslist.StringGrid1.Cells[1, f_obslist.StringGrid1.Row];
+      Result := msgOK + blank + f_obslist.GetCurrentObj;
   end;
 end;
 
@@ -6124,7 +6123,7 @@ end;
 
 procedure Tf_chart.MenuViewObsListClick(Sender: TObject);
 begin
-  f_obslist.cfgsc := sc.cfgsc;
+  f_obslist.SetChartConfig(sc.cfgsc);
   formpos(f_obslist, mouse.CursorPos.X, mouse.CursorPos.Y);
   f_obslist.Show;
 end;

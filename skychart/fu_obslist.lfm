@@ -1,0 +1,346 @@
+object fr_obslist: Tfr_obslist
+  Left = 0
+  Height = 426
+  Top = 0
+  Width = 800
+  Align = alClient
+  ClientHeight = 426
+  ClientWidth = 800
+  LCLVersion = '4.8.0.0'
+  TabOrder = 0
+  object PanelBot: TPanel
+    Left = 0
+    Height = 38
+    Top = 388
+    Width = 800
+    Align = alBottom
+    ClientHeight = 38
+    ClientWidth = 800
+    ParentFont = False
+    TabOrder = 2
+    object FileNameEdit1: TFileNameEdit
+      Left = 0
+      Height = 28
+      Top = 2
+      Width = 192
+      Filter = 'text file|*.txt|all|*.*'
+      FilterIndex = 0
+      HideDirectories = False
+      ButtonWidth = 23
+      Constraints.MaxHeight = 28
+      NumGlyphs = 1
+      MaxLength = 0
+      ParentFont = False
+      TabOrder = 0
+      OnChange = ButtonLoadClick
+    end
+    object ButtonSave: TButton
+      AnchorSideLeft.Control = ButtonLoad
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = FileNameEdit1
+      AnchorSideTop.Side = asrCenter
+      Left = 237
+      Height = 25
+      Top = 4
+      Width = 75
+      BorderSpacing.Left = 12
+      Caption = 'Save'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = ButtonSaveClick
+    end
+    object ButtonClear: TButton
+      AnchorSideLeft.Control = ButtonSave
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = FileNameEdit1
+      AnchorSideTop.Side = asrCenter
+      Left = 324
+      Height = 25
+      Top = 4
+      Width = 75
+      BorderSpacing.Left = 12
+      Caption = 'Clear'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = ButtonClearClick
+    end
+    object BtnLoadCSV: TButton
+      AnchorSideLeft.Control = BtnImportMosaic
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = FileNameEdit1
+      AnchorSideTop.Side = asrCenter
+      Left = 629
+      Height = 25
+      Top = 4
+      Width = 115
+      BorderSpacing.Left = 12
+      Caption = 'Load CSV'
+      TabOrder = 3
+      OnClick = BtnLoadCSVClick
+    end
+    object ButtonLoad: TBitBtn
+      AnchorSideLeft.Control = FileNameEdit1
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = FileNameEdit1
+      AnchorSideTop.Side = asrCenter
+      Left = 200
+      Height = 25
+      Top = 4
+      Width = 25
+      BorderSpacing.Left = 8
+      ParentFont = False
+      TabOrder = 4
+      OnClick = ButtonLoadClick
+    end
+    object BtnImportMosaic: TButton
+      AnchorSideLeft.Control = ButtonClear
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = FileNameEdit1
+      AnchorSideTop.Side = asrCenter
+      Left = 411
+      Height = 25
+      Top = 4
+      Width = 206
+      BorderSpacing.Left = 12
+      Caption = 'Import mosaic file'
+      TabOrder = 5
+      OnClick = BtnImportMosaicClick
+    end
+  end
+  object StringGrid1: TStringGrid
+    Left = 0
+    Height = 350
+    Top = 38
+    Width = 800
+    Align = alClient
+    AutoFillColumns = True
+    ColCount = 8
+    ColumnClickSorts = True
+    Columns = <    
+      item
+        MinSize = 100
+        MaxSize = 300
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 205
+      end    
+      item
+        MinSize = 96
+        MaxSize = 100
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 96
+      end    
+      item
+        MinSize = 90
+        MaxSize = 100
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 96
+      end    
+      item
+        MinSize = 80
+        MaxSize = 80
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 80
+      end    
+      item
+        MinSize = 80
+        MaxSize = 80
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 80
+      end    
+      item
+        MinSize = 100
+        MaxSize = 500
+        Title.Caption = 'Title'
+        Width = 208
+      end    
+      item
+        MinSize = 3
+        MaxSize = 100
+        SizePriority = 0
+        Title.Caption = 'Title'
+        Width = 3
+      end>
+    DefaultColWidth = 32
+    MouseWheelOption = mwGrid
+    Options = [goFixedVertLine, goFixedHorzLine, goVertLine, goHorzLine, goRangeSelect, goColSizing, goRowMoving, goEditing, goRowSelect, goSmoothScroll, goFixedRowNumbering, goFixedColSizing]
+    ParentFont = False
+    PopupMenu = PopupMenu1
+    TabOrder = 1
+    OnColRowExchanged = StringGrid1ColRowMoved
+    OnColRowMoved = StringGrid1ColRowMoved
+    OnCompareCells = StringGrid1CompareCells
+    OnMouseDown = StringGrid1MouseDown
+    OnMouseUp = StringGrid1MouseUp
+    OnValidateEntry = StringGrid1ValidateEntry
+    ColWidths = (
+      32
+      205
+      96
+      96
+      80
+      80
+      208
+      3
+    )
+  end
+  object PanelTop: TPanel
+    Left = 0
+    Height = 38
+    Top = 0
+    Width = 800
+    Align = alTop
+    ClientHeight = 38
+    ClientWidth = 800
+    ParentFont = False
+    TabOrder = 0
+    object Edit1: TEdit
+      Left = 8
+      Height = 28
+      Top = 4
+      Width = 176
+      Constraints.MaxHeight = 28
+      ParentFont = False
+      TabOrder = 0
+      OnChange = Edit1Change
+    end
+    object Button5: TButton
+      AnchorSideLeft.Control = UpdAllCoord
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = UpdAllCoord
+      AnchorSideTop.Side = asrCenter
+      Left = 598
+      Height = 25
+      Top = 6
+      Width = 40
+      BorderSpacing.Left = 24
+      Caption = '<'
+      ParentFont = False
+      TabOrder = 1
+      OnClick = Button5Click
+    end
+    object Button6: TButton
+      AnchorSideLeft.Control = Button5
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = Button5
+      Left = 646
+      Height = 25
+      Top = 6
+      Width = 40
+      BorderSpacing.Left = 8
+      Caption = '>'
+      ParentFont = False
+      TabOrder = 2
+      OnClick = Button6Click
+    end
+    object BtnTour: TButton
+      AnchorSideLeft.Control = Button6
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = Button6
+      Left = 694
+      Height = 25
+      Top = 6
+      Width = 80
+      BorderSpacing.Left = 8
+      Caption = 'Tour'
+      ParentFont = False
+      TabOrder = 3
+      OnClick = BtnTourClick
+    end
+    object UpdAllConst: TButton
+      AnchorSideLeft.Control = Edit1
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = Edit1
+      AnchorSideTop.Side = asrCenter
+      Left = 192
+      Height = 25
+      Top = 6
+      Width = 187
+      BorderSpacing.Left = 8
+      Caption = 'UpdAllConst'
+      ParentFont = False
+      TabOrder = 4
+      OnClick = UpdAllConstClick
+    end
+    object UpdAllCoord: TButton
+      AnchorSideLeft.Control = UpdAllConst
+      AnchorSideLeft.Side = asrBottom
+      AnchorSideTop.Control = UpdAllConst
+      Left = 387
+      Height = 25
+      Top = 6
+      Width = 187
+      BorderSpacing.Left = 8
+      Caption = 'UpdAllCoord'
+      ParentFont = False
+      TabOrder = 5
+      OnClick = UpdAllCoordClick
+    end
+  end
+  object PopupMenu1: TPopupMenu
+    OnPopup = PopupMenu1Popup
+    Left = 264
+    Top = 232
+    object MenuTitle: TMenuItem
+      Enabled = False
+    end
+    object MenuView: TMenuItem
+      Caption = 'View on chart'
+      OnClick = MenuViewClick
+    end
+    object MenuUpdcoord: TMenuItem
+      Caption = 'Update coordinates'
+      OnClick = MenuUpdcoordClick
+    end
+    object MenuDelete: TMenuItem
+      Caption = 'Delete'
+      OnClick = MenuDeleteClick
+    end
+  end
+  object RefreshTimer: TTimer
+    Enabled = False
+    Interval = 60000
+    OnTimer = RefreshTimerTimer
+    Left = 360
+    Top = 235
+  end
+  object OpenDialog1: TOpenDialog
+    DefaultExt = '.cdcc'
+    FileName = 'mosaic'
+    Filter = 'Circle file|*.cdcc|All|*'
+    Options = [ofFileMustExist, ofEnableSizing, ofViewDetail]
+    Left = 260
+    Top = 296
+  end
+  object ColorDialog1: TColorDialog
+    Color = clBlack
+    CustomColors.Strings = (
+      'ColorA=000000'
+      'ColorB=000080'
+      'ColorC=008000'
+      'ColorD=008080'
+      'ColorE=800000'
+      'ColorF=800080'
+      'ColorG=808000'
+      'ColorH=808080'
+      'ColorI=C0C0C0'
+      'ColorJ=0000FF'
+      'ColorK=00FF00'
+      'ColorL=00FFFF'
+      'ColorM=FF0000'
+      'ColorN=FF00FF'
+      'ColorO=FFFF00'
+      'ColorP=FFFFFF'
+      'ColorQ=C0DCC0'
+      'ColorR=F0CAA6'
+      'ColorS=F0FBFF'
+      'ColorT=A4A0A0'
+    )
+    Left = 380
+    Top = 301
+  end
+end

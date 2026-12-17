@@ -52,7 +52,7 @@ uses
   pu_updcatalog, UScaleDPI, u_ccdconfig, u_orbits, u_speech, cu_healpix,
   cu_ascomrest, pu_mosaic, pu_prepoint, calceph, cu_calceph, cu_httpdownload,
   cu_alpacamanagement, pu_config, pu_catalog_detail, cu_indimount,
-  cu_ascomrestmount, cu_ascommount, cu_mount, u_grappavar, u_constellation;
+  cu_ascomrestmount, cu_ascommount, cu_mount, u_grappavar, u_constellation, fu_obslist;
   
 var i : integer;
     buf, p, step : string;

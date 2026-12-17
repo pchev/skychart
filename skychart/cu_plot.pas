@@ -190,7 +190,7 @@ type
     procedure PlotComet(x, y, cx, cy: single; symbol: integer; ma, diam, PixScale: double);
     function PlotLabel(i, labelnum, fontnum: integer; xxs, yys, rs, orient: single;
       Xalign, Yalign: TLabelAlign; WhiteBg, forcetextlabel: boolean; txt: string;
-      var px, py: integer; sizex: single = 1): integer;
+      var px, py: integer; sizex: single = 1; forcecolor: TColor = -1): integer;
     function GetTextSize(fontnum: integer; txt: string; labelnum: integer = -1;
       lsize: single = 1): Tsize;
     procedure PlotText(xx, yy, fontnum, lcolor: integer; Xalign, Yalign: TLabelAlign;
@@ -3271,7 +3271,7 @@ end;
 
 function TSplot.PlotLabel(i, labelnum, fontnum: integer; xxs, yys, rs, orient: single;
   Xalign, Yalign: TLabelAlign; WhiteBg, forcetextlabel: boolean; txt: string;
-  var px, py: integer; sizex: single = 1): integer;
+  var px, py: integer; sizex: single = 1; forcecolor: TColor = -1): integer;
 var
   ts: TSize;
   mp: TRect;
@@ -3303,7 +3303,10 @@ begin
       begin
 
         cbmp.FontName := cfgplot.FontName[fontnum];
-        lcolor := cfgplot.LabelColor[labelnum];
+        if forcecolor>=0 then
+          lcolor := forcecolor
+        else
+          lcolor := cfgplot.LabelColor[labelnum];
 
         if WhiteBg and (lcolor = cfgplot.Color[0]) then
           lcolor := cfgplot.Color[11];
@@ -3383,7 +3386,10 @@ begin
           Brush.Style := bsClear;
           Pen.Mode := pmCopy;
           Font.Name := cfgplot.FontName[fontnum];
-          Font.Color := cfgplot.LabelColor[labelnum];
+          if forcecolor>=0 then
+            Font.Color := forcecolor
+          else
+            Font.Color := cfgplot.LabelColor[labelnum];
 
           if cfgplot.FontBold[fontnum] then
             Font.Style := [fsBold]
@@ -3465,7 +3471,10 @@ begin
       begin
         tbmp := TBGRABitmap.Create;
         tbmp.FontName := cfgplot.FontName[fontnum];
-        lcolor := cfgplot.LabelColor[labelnum];
+        if forcecolor>=0 then
+          lcolor := forcecolor
+        else
+          lcolor := cfgplot.LabelColor[labelnum];
 
         if WhiteBg and (lcolor = cfgplot.Color[0]) then
           lcolor := cfgplot.Color[11];

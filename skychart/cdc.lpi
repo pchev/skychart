@@ -469,7 +469,7 @@
         <DefaultFilename Value="component/zoomimage/zoomimage.lpk"/>
       </Item25>
     </RequiredPackages>
-    <Units Count="99">
+    <Units Count="100">
       <Unit0>
         <Filename Value="cdc.lpr"/>
         <IsPartOfProject Value="True"/>
@@ -1050,6 +1050,13 @@
         <Filename Value="u_constellation.pas"/>
         <IsPartOfProject Value="True"/>
       </Unit98>
+      <Unit99>
+        <Filename Value="fu_obslist.pas"/>
+        <IsPartOfProject Value="True"/>
+        <ComponentName Value="fr_obslist"/>
+        <HasResources Value="True"/>
+        <ResourceBaseClass Value="Frame"/>
+      </Unit99>
     </Units>
   </ProjectOptions>
   <CompilerOptions>
