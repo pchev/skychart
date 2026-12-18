@@ -52,7 +52,7 @@ object f_obslist: Tf_obslist
       Top = 6
       Width = 23
       BorderSpacing.Left = 24
-      OnClick = ButtoncolorClick
+      OnMouseUp = ButtoncolorMouseUp
     end
   end
   object PanelTop: TPanel

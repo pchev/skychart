@@ -79,7 +79,7 @@ type
     procedure btnDelListClick(Sender: TObject);
     procedure Button1Click(Sender: TObject);
     procedure ButtonCloseClick(Sender: TObject);
-    procedure ButtoncolorClick(Sender: TObject);
+    procedure ButtoncolorMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
     procedure LimitAirmassTonightChange(Sender: TObject);
     procedure LimitAirmassNowChange(Sender: TObject);
     procedure LimitHourangleTonightChange(Sender: TObject);
@@ -352,7 +352,7 @@ begin
   Buttoncolor.Brush.Color:=Lists[ActiveList].LabelColor;
 end;
 
-procedure Tf_obslist.ButtoncolorClick(Sender: TObject);
+procedure Tf_obslist.ButtoncolorMouseUp(Sender: TObject; Button: TMouseButton; Shift: TShiftState; X, Y: Integer);
 begin
   if Lists[ActiveList].ColorDialog1.Execute then begin
      Lists[ActiveList].LabelColor:=Lists[ActiveList].ColorDialog1.Color;
