@@ -365,7 +365,7 @@ procedure Tf_obslist.AddList(t: TTabSheet);
 begin
   inc(NumList);
   SetLength(Lists, NumList);
-  Lists[NumList-1]:=Tfr_obslist.Create(self);
+  Lists[NumList-1]:=Tfr_obslist.Create(nil);
   Lists[NumList-1].SetLang;
   Lists[NumList-1].Parent:=t;
   Lists[NumList-1].FMainForm:=Self;
