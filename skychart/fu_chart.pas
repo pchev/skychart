@@ -851,6 +851,7 @@ begin
     end;
     frommovecam := False;
     step:='init plot';
+    f_obslist.DefaultColor:=sc.plot.cfgplot.LabelColor[9];
     identlabel.Visible := False;
     MeasureOn:=false;
     Image1.Width := clientwidth;

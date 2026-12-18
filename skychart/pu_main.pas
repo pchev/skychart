@@ -1713,6 +1713,7 @@ begin
     f_obslist.onObjLabelChange := ObsListChange;
     f_obslist.onSlew := ObsListSlew;
     f_obslist.cfgsc := Tf_chart(MultiFrame1.ActiveObject).sc.cfgsc;
+    f_obslist.DefaultColor:=def_cfgplot.LabelColor[9];
     if NumObslist>0 then begin
       f_obslist.SetLists(NumObslist, ArrayObslist);
       // no more need, clear
@@ -6013,6 +6014,7 @@ begin
     def_cfgplot.Assign(cplot);
     def_cfgplot.starshapesize := starshape.Picture.bitmap.Width div 11;
     def_cfgplot.starshapew := def_cfgplot.starshapesize div 2;
+    f_obslist.DefaultColor:=def_cfgplot.LabelColor[9];
   end;
   InitFonts;
   if def_cfgsc.ConstLatinLabel then

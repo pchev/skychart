@@ -105,6 +105,7 @@ type
     FObjLabelChange: TNotifyEvent;
     FObjLabels, FEmptyObjLabels: TStringList;
     FbtnReload: TPortableNetworkGraphic;
+    FDefaultColor: TColor;
     procedure ClearLists;
     procedure AddList(t: TTabSheet);
     procedure SetMeridianSide(Value: integer);
@@ -115,6 +116,7 @@ type
     procedure SetBtnReload(btn: TPortableNetworkGraphic);
     procedure ListTitleChange(Sender: TObject);
     procedure UpdObjLabel(Sender: TObject);
+    procedure SetDefaultColor(value:TColor);
   public
     { public declarations }
     cfgsc: Tconf_skychart;
@@ -148,6 +150,7 @@ type
     property EmptyObjLabels: TStringList read FEmptyObjLabels;
     property MeridianSide: integer read FMeridianSide write SetMeridianSide;
     property LimitType: integer read GetLimitType write SetLimitType;
+    property DefaultColor: TColor read FDefaultColor write SetDefaultColor;
     property onSelectObject: TSelectObject read FSelectObject write FSelectObject;
     property onGetObjectCoord: TGetObjectCoord
       read FGetObjectCoord write FGetObjectCoord;
@@ -369,6 +372,7 @@ begin
   Lists[NumList-1].cfgsc:=cfgsc;
   Lists[NumList-1].planet:=planet;
   Lists[NumList-1].tour:=tour;
+  Lists[NumList-1].LabelColor:=FDefaultColor;
   Lists[NumList-1].ButtonLoad.Glyph.Assign(FbtnReload);
   Lists[NumList-1].onSelectObject := FSelectObject;
   Lists[NumList-1].onGetObjectCoord := FGetObjectCoord;
@@ -389,6 +393,7 @@ begin
   FObjLabels := TStringList.Create;
   FEmptyObjLabels := TStringList.Create;
   FDefaultList := 'NewObsList.txt';
+  FDefaultColor := clLime;
   locknewlist := False;
   locktogglebox := False;
   gridchanged := False;
@@ -588,6 +593,7 @@ begin
        for i:=n to NumList-2 do
          Lists[i]:=Lists[i+1];
        NumList:=NumList-1;
+       ActiveList:=NumList-1;
        SetLength(Lists,NumList);
        PageControl2.Pages[n].Free;
        btnAddList.Enabled:=(NumList<MaxList);
@@ -702,6 +708,20 @@ begin
   end;
   FObjLabels.Sorted := True;
   if Assigned(FObjLabelChange) then FObjLabelChange(self);
+end;
+
+procedure Tf_obslist.SetDefaultColor(value:TColor);
+var i: integer;
+begin
+  if value<>FDefaultColor then begin
+    for i:=0 to NumList-1 do begin
+      if Lists[i].LabelColor=FDefaultColor then
+        Lists[i].LabelColor:=value;
+        Lists[i].UpdateLabels(nil,True);
+    end;
+    FDefaultColor:=value;
+    Buttoncolor.Brush.Color:=Lists[ActiveList].LabelColor;
+  end;
 end;
 
 end.
